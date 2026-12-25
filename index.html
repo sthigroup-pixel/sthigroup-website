@@ -4,24 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>STHI Group | Aitrop Projects &amp; Ramitek Solutions</title>
+  <link rel="icon" type="image/png" href="assets/sthi-logo.png">
   <meta name="description" content="STHI Group, based in Midrand, Gauteng, brings together Aitrop Projects (Pty) Ltd and Ramitek Solutions (Pty) Ltd.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <style>
-    /* STHI Group colours: neutral charcoal and gold, so both companies sit well beside it */
+    /* STHI Group colours, taken from the STHI Group logo blues */
     :root {
-      --primary: #1f2937; --primary-dark: #111827; --primary-mid: #374151;
-      --tint: #f6f1e7; --accent: #b8893b; --accent-dark: #9a7130; --accent-light: #e3c27d;
-      --tag-bg: rgba(227,194,125,.14); --tag-border: rgba(227,194,125,.5); --tag-text: #f3e2bb;
-      --text: #1f2937; --muted: #5b6270; --bg-alt: #f7f7f5; --border: #e6e4df;
+      --primary: #12365f; --primary-dark: #0a2140; --primary-mid: #1d5a96;
+      --tint: #eaf3fc; --accent: #2477bd; --accent-dark: #1b5f99; --accent-light: #6cb4f0;
+      --tag-bg: rgba(108,180,240,.16); --tag-border: rgba(108,180,240,.5); --tag-text: #d6ebfc;
+      --text: #14213a; --muted: #5a6478; --bg-alt: #f5f8fc; --border: #e1e8f1;
     }
-    .hero { background-image: radial-gradient(circle at 85% 20%, rgba(184,137,59,.25), transparent 45%), linear-gradient(120deg, #0b0f19 0%, #1f2937 100%); padding: 130px 0 120px; }
+    .hero { background-image: radial-gradient(circle at 85% 20%, rgba(53,146,227,.30), transparent 45%), linear-gradient(120deg, #071a33 0%, #12365f 100%); padding: 130px 0 120px; }
     .hero::after { background: var(--accent); }
     .values { display: grid; gap: 16px; margin-top: 8px; }
     .values .mv-card { padding: 22px; }
     .values h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .foot-logo img { height: 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
+    .hero-logo { justify-self: end; background: #fff; border-radius: 28px; padding: 30px 36px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    .hero-logo img { width: 260px; display: block; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-logo { display: none; } }
     .contact-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; }
     @media (max-width: 700px) { .contact-cards { grid-template-columns: 1fr; } }
   </style>
@@ -31,7 +37,7 @@
   <!-- ========== HEADER ========== -->
   <header>
     <div class="container nav">
-      <a href="#top" class="logo"><span class="wordmark">STHI <span>Group</span><small>MIDRAND &middot; SOUTH AFRICA</small></span></a>
+      <a href="#top" class="logo"><img class="logo-img" src="assets/sthi-logo.png" alt="STHI Group"></a>
       <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">
         <span></span><span></span><span></span>
       </button>
@@ -45,7 +51,8 @@
 
   <!-- ========== HERO ========== -->
   <div class="hero" id="top">
-    <div class="container">
+    <div class="container hero-grid">
+      <div>
       <span class="tag">Midrand, Gauteng &middot; South Africa</span>
       <h1>One group. <em>Trusted companies</em> serving South Africa.</h1>
       <p>STHI Group brings together Aitrop Projects and Ramitek Solutions. Choose a company below to learn more about what it offers.</p>
@@ -53,6 +60,8 @@
         <a href="#companies" class="btn btn-accent">Explore Our Companies</a>
         <a href="#contact" class="btn btn-outline">Contact Us</a>
       </div>
+      </div>
+      <div class="hero-logo"><img src="assets/sthi-logo.png" alt="STHI Group logo"></div>
     </div>
   </div>
 
@@ -139,7 +148,7 @@
   <!-- ========== FOOTER ========== -->
   <footer>
     <div class="container foot">
-      <a href="#top" class="logo"><span class="wordmark">STHI <span>Group</span></span></a>
+      <a href="#top" class="logo"><span class="foot-logo"><img src="assets/sthi-logo.png" alt="STHI Group"></span></a>
       <nav><a href="aitrop/">Aitrop Projects</a><a href="ramitek/">Ramitek Solutions</a><a href="#contact">Contact</a></nav>
       <span>© <span id="year"></span> STHI Group. All rights reserved.<br><small>Aitrop Projects (Pty) Ltd &middot; Ramitek Solutions (Pty) Ltd</small></span>
     </div>
