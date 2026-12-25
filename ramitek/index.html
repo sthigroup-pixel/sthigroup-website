@@ -24,6 +24,8 @@
     .svc p { color: var(--d-muted); }
     .svc-heading { font-size: 1.15rem; margin: 40px 0 -18px; color: var(--accent-light); text-transform: uppercase; letter-spacing: .14em; }
     .svc-wide { grid-column: 1 / -1; }
+    .nav .logo-img { height: 68px; }
+    @media (max-width: 600px) { .nav .logo-img { height: 56px; } }
     @media (max-width: 800px) { .svc-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -40,8 +42,7 @@
   <!-- ========== HEADER ========== -->
   <header>
     <div class="container nav">
-      <!-- Replace this text logo with <img class="logo-img" src="logo.png" alt="Ramitek Solutions (Pty) Ltd"> once the logo is supplied -->
-      <a href="#top" class="logo"><span class="wordmark">RAMITEK<small>SOLUTIONS (PTY) LTD</small></span></a>
+      <a href="#top" class="logo"><img class="logo-img" src="logo.png" alt="Ramitek Solutions (Pty) Ltd"></a>
       <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">
         <span></span><span></span><span></span>
       </button>
@@ -229,7 +230,7 @@
   <!-- ========== FOOTER ========== -->
   <footer>
     <div class="container foot">
-      <a href="#top" class="logo"><span class="wordmark">RAMITEK<small style="color:#aab4c8">SOLUTIONS (PTY) LTD</small></span></a>
+      <a href="#top" class="logo"><span class="foot-logo"><img src="logo.png" alt="Ramitek Solutions (Pty) Ltd"></span></a>
       <nav><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
       <span>© <span id="year"></span> Ramitek Solutions (Pty) Ltd. All rights reserved.<br><small>Reg No: 2016/032553/07 &middot; CSD No: MAAA1768684 &middot; B-BBEE Level 1<br>Part of <a href="../" style="color:#fff;font-weight:600">STHI Group</a></small></span>
     </div>
