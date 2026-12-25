@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ramitek Solutions (Pty) Ltd | Part of STHI Group</title>
+  <meta name="description" content="Ramitek Solutions (Pty) Ltd, part of STHI Group, Midrand, Gauteng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* Ramitek Solutions colours: TEMPORARY until the real logo and brand colours are supplied */
+    :root {
+      --primary: #0e4a4f; --primary-dark: #08292c; --primary-mid: #16676e;
+      --tint: #e8f4f3; --accent: #f28c28; --accent-dark: #d4741a; --accent-light: #ffb36b;
+      --tag-bg: rgba(242,140,40,.16); --tag-border: rgba(242,140,40,.5); --tag-text: #ffe0c2;
+    }
+    .hero { background-image: radial-gradient(circle at 85% 20%, rgba(242,140,40,.22), transparent 45%), linear-gradient(120deg, #08292c 0%, #0e4a4f 100%); }
+  </style>
+</head>
+<body>
+
+  <!-- ========== GROUP BAR ========== -->
+  <div class="groupbar">
+    <div class="container">
+      <a href="../">&larr; STHI Group</a>
+      <nav><a href="../aitrop/">Aitrop Projects</a><a href="../ramitek/" class="current">Ramitek Solutions</a></nav>
+    </div>
+  </div>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="container nav">
+      <!-- Replace this text logo with <img class="logo-img" src="logo.png" alt="Ramitek Solutions (Pty) Ltd"> once the logo is supplied -->
+      <a href="#top" class="logo"><span class="wordmark">RAMITEK<small>SOLUTIONS (PTY) LTD</small></span></a>
+      <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+      <ul onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact" class="btn btn-accent">Contact Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <div class="hero" id="top">
+    <div class="container">
+      <span class="tag">Part of STHI Group &middot; Midrand, Gauteng</span>
+      <h1>Ramitek Solutions <em>(Pty) Ltd</em></h1>
+      <p class="todo">A one-line headline describing what Ramitek Solutions does and who it serves.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-accent">Request a Quote</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <div class="container story-grid">
+      <div>
+        <div class="eyebrow">About Us</div>
+        <h2>Who we are</h2>
+        <p class="todo">Short company history: when Ramitek Solutions was founded, by whom, and what it does.</p>
+        <div class="founder">
+          <span class="avatar">TM</span>
+          <div><strong>Tshepo Mthombeni</strong><span class="todo">Role at Ramitek Solutions</span></div>
+        </div>
+      </div>
+      <div class="mv">
+        <div class="mv-card"><h3>Our Mission</h3><p class="todo">Ramitek's mission statement.</p></div>
+        <div class="mv-card"><h3>Our Vision</h3><p class="todo">Ramitek's vision statement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services" class="alt">
+    <div class="container">
+      <div class="eyebrow">What We Do</div>
+      <h2>Our services</h2>
+      <p class="lead todo">One sentence introducing Ramitek's products and services.</p>
+      <div class="cards">
+        <div class="card" style="padding-top:26px"><h3 class="todo">Service 1</h3><p>Short description.</p></div>
+        <div class="card" style="padding-top:26px"><h3 class="todo">Service 2</h3><p>Short description.</p></div>
+        <div class="card" style="padding-top:26px"><h3 class="todo">Service 3</h3><p>Short description.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <div class="container">
+      <div class="eyebrow">Contact Us</div>
+      <h2>Let's work together</h2>
+      <p class="lead">Need a quotation or more information? Get in touch with us today.</p>
+      <div class="services">
+        <div class="contact-item"><div><small>Contact person</small><p class="todo">Name</p></div></div>
+        <div class="contact-item"><div><small>Phone / WhatsApp</small><p class="todo">Number</p></div></div>
+        <div class="contact-item"><div><small>Email</small><p class="todo">Email address</p></div></div>
+        <div class="contact-item"><div><small>Business address</small><p class="todo">Address</p></div></div>
+        <div class="contact-item"><div><small>Company details</small><p class="todo">Reg No &middot; CSD No</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container foot">
+      <a href="#top" class="logo"><span class="wordmark">RAMITEK<small style="color:#aab4c8">SOLUTIONS (PTY) LTD</small></span></a>
+      <nav><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+      <span>© <span id="year"></span> Ramitek Solutions (Pty) Ltd. All rights reserved.<br><small>Part of <a href="../" style="color:#fff;font-weight:600">STHI Group</a></small></span>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
