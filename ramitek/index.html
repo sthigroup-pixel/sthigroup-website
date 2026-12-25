@@ -10,13 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
   <style>
-    /* Ramitek Solutions colours: TEMPORARY until the real logo and brand colours are supplied */
+    /* Ramitek Solutions colours, taken from the logo: navy #193591 and orange #F5A623 */
     :root {
-      --primary: #0e4a4f; --primary-dark: #08292c; --primary-mid: #16676e;
-      --tint: #e8f4f3; --accent: #f28c28; --accent-dark: #d4741a; --accent-light: #ffb36b;
-      --tag-bg: rgba(242,140,40,.16); --tag-border: rgba(242,140,40,.5); --tag-text: #ffe0c2;
+      --primary: #193591; --primary-dark: #0d1d52; --primary-mid: #2a4bb0;
+      --tint: #e8edf9; --accent: #f5a623; --accent-dark: #d98c0a; --accent-light: #ffc35c;
+      --tag-bg: rgba(245,166,35,.16); --tag-border: rgba(245,166,35,.5); --tag-text: #ffe6b8;
     }
-    .hero { background-image: linear-gradient(110deg, rgba(5,22,24,.96) 0%, rgba(8,41,44,.88) 50%, rgba(14,74,79,.5) 100%), url("images/hero-it.jpg"); }
+    .hero { background-image: linear-gradient(110deg, rgba(6,12,38,.96) 0%, rgba(13,29,82,.88) 50%, rgba(25,53,145,.5) 100%), url("images/hero-it.jpg"); }
+    /* Dark navy text on the orange buttons so they stay easy to read */
+    .btn-accent, .nav ul a.btn-accent { color: #0d1d52; }
+    .btn-accent:hover { color: #0d1d52; }
     .hero .tag-sita { color: var(--primary); }
     .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
     .svc { background: var(--d-card); border: 1px solid var(--d-line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 28px; }
