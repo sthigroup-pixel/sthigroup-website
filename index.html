@@ -53,7 +53,8 @@
     .hero-content { position: relative; z-index: 2; padding: 116px 0 40px; }
     .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; max-width: 900px; margin: 20px 0 24px; }
     .hero h1 span { color: var(--accent-2); }
-    .hero p { color: #c3ccda; font-size: 1.15rem; max-width: 600px; margin-bottom: 36px; }
+    .hero p { color: #e8edf5; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.45; font-weight: 500; max-width: 760px; margin: 22px 0 36px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
     /* Key facts strip */
@@ -149,7 +150,7 @@
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-content">
       <span class="kicker">STHI Group &middot; Midrand, South Africa</span>
-      <h1>Building South African companies, <span>built on trust.</span></h1>
+      <h1 class="sr-only">STHI Group</h1>
       <p>STHI Group brings together Aitrop Projects and Ramitek Solutions, serving government and private sector across South Africa.</p>
       <div class="actions">
         <a href="#companies" class="btn btn-primary">Explore our companies &rarr;</a>
