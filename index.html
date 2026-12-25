@@ -9,153 +9,234 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css">
   <style>
-    /* STHI Group colours, taken from the STHI Group logo blues */
-    :root {
-      --primary: #12365f; --primary-dark: #0a2140; --primary-mid: #1d5a96;
-      --tint: #eaf3fc; --accent: #2477bd; --accent-dark: #1b5f99; --accent-light: #6cb4f0;
-      --tag-bg: rgba(108,180,240,.16); --tag-border: rgba(108,180,240,.5); --tag-text: #d6ebfc;
-      --text: #14213a; --muted: #5a6478; --bg-alt: #f5f8fc; --border: #e1e8f1;
+    /* Layout C: premium dark corporate */
+    :root { --bg: #070d18; --bg-2: #0d1626; --card: #111c30; --line: rgba(255,255,255,.10); --text: #e8edf5; --muted: #95a1b5; --accent: #3592e3; --accent-2: #6cb4f0; --max: 1180px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+    .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+    .kicker::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 700; margin: 14px 0 18px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 640px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 4px; font-weight: 600; transition: .25s; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #2477bd; }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+    /* Header: transparent over the photo, solid once you scroll */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+    header.solid { background: rgba(7,13,24,.92); backdrop-filter: blur(10px); border-color: var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+    .nav .logo { background: #fff; border-radius: 8px; padding: 4px 10px; }
+    .nav .logo img { height: 56px; }
+    .nav ul { display: flex; gap: 34px; list-style: none; align-items: center; }
+    .nav ul a { font-size: .92rem; font-weight: 500; color: rgba(255,255,255,.8); }
+    .nav ul a:hover { color: #fff; }
+    .nav ul a.btn { padding: 10px 20px; color: #fff; }
+
+    /* Full-screen hero with slow zoom */
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: url("assets/group-building.jpg") center/cover; animation: slowzoom 24s ease-in-out infinite alternate; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(7,13,24,.97) 0%, rgba(7,13,24,.85) 45%, rgba(7,13,24,.45) 100%), linear-gradient(0deg, rgba(7,13,24,1) 0%, rgba(7,13,24,0) 40%); }
+    @keyframes slowzoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+    .hero-content { position: relative; z-index: 2; padding: 116px 0 40px; }
+    .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; max-width: 900px; margin: 20px 0 24px; }
+    .hero h1 span { color: var(--accent-2); }
+    .hero p { color: #c3ccda; font-size: 1.15rem; max-width: 600px; margin-bottom: 36px; }
+    .hero .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Key facts strip */
+    .facts { position: relative; z-index: 2; border-top: 1px solid var(--line); background: rgba(7,13,24,.6); backdrop-filter: blur(6px); }
+    .facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { padding: 20px 24px 20px 0; border-right: 1px solid var(--line); }
+    .fact + .fact { padding-left: 24px; }
+    .fact:last-child { border-right: 0; }
+    .fact b { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+    .fact span { font-size: .82rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 110px 0; scroll-margin-top: 84px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 72px; align-items: start; }
+    .about-grid p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
+    .founder { display: flex; align-items: center; gap: 16px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 700; }
+    .founder strong { display: block; }
+    .founder span { color: var(--muted); font-size: .9rem; }
+    .values { display: grid; gap: 14px; }
+    .value { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 22px 24px; }
+    .value b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .value span { color: var(--muted); font-size: .95rem; }
+
+    /* Companies */
+    .companies { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .co-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 52px; }
+    .co { background: var(--card); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; transition: transform .35s, border-color .35s; }
+    .co:hover { transform: translateY(-6px); border-color: rgba(108,180,240,.45); }
+    .co-photo { height: 240px; overflow: hidden; position: relative; }
+    .co-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; filter: saturate(.85); }
+    .co:hover .co-photo img { transform: scale(1.06); }
+    .co-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--card) 0%, rgba(17,28,48,0) 60%); }
+    .co-logo { position: absolute; left: 28px; bottom: -1px; z-index: 1; background: #fff; padding: 10px 16px; border-radius: 6px 6px 0 0; }
+    .co-logo img { height: 40px; }
+    .co-logo .wm { font-weight: 800; font-size: 1.2rem; color: #0e4a4f; line-height: 1; letter-spacing: .02em; }
+    .co-logo .wm small { display: block; font-size: .5rem; letter-spacing: .22em; color: #5a6478; margin-top: 3px; font-weight: 600; }
+    .co-body { padding: 30px 28px 32px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .co-body h3 { font-size: 1.6rem; letter-spacing: -.02em; }
+    .co-body p { color: var(--muted); }
+    .creds { display: flex; flex-wrap: wrap; gap: 8px; }
+    .creds span { font-size: .78rem; font-weight: 600; border: 1px solid var(--line); background: rgba(255,255,255,.04); padding: 5px 12px; border-radius: 3px; color: #c9d3e2; }
+    .co .more { margin-top: auto; padding-top: 10px; font-weight: 600; color: var(--accent-2); display: inline-flex; gap: 8px; }
+    .co:hover .more { gap: 14px; }
+    .co-aitrop { box-shadow: inset 0 -3px 0 #d7263d; }
+    .co-ramitek { box-shadow: inset 0 -3px 0 #f28c28; }
+
+    /* Contact */
+    .contact-band { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center; }
+    .contact-items { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .contact-items div { background: var(--bg); padding: 22px 24px; }
+    .contact-items small { display: block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .contact-items a:hover { color: var(--accent-2); }
+
+    footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--muted); font-size: .88rem; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .foot nav { display: flex; gap: 24px; }
+    .foot a:hover { color: #fff; }
+
+    /* Fade-in on scroll */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .hero-bg { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 900px) {
+      .nav ul li:not(:last-child) { display: none; }
+      .about-grid, .co-grid, .contact-band { grid-template-columns: 1fr; gap: 40px; }
+      .facts .wrap { grid-template-columns: 1fr 1fr; }
+      .fact { border-right: 0; border-bottom: 1px solid var(--line); padding-left: 0 !important; }
+      section { padding: 72px 0; }
     }
-    .hero { background-image: radial-gradient(circle at 85% 20%, rgba(53,146,227,.30), transparent 45%), linear-gradient(120deg, #071a33 0%, #12365f 100%); padding: 56px 0 56px; }
-    .hero::after { background: var(--accent); }
-    .values { display: grid; gap: 16px; margin-top: 8px; }
-    .values .mv-card { padding: 22px; }
-    .values h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .foot-logo img { height: 64px; }
-    #about { padding-bottom: 16px; }
-    .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
-    .hero-logo { justify-self: end; background: #fff; border-radius: 28px; padding: 30px 36px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
-    .hero-logo img { width: 260px; display: block; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-logo { display: none; } }
-    .contact-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
-    @media (max-width: 700px) { .contact-cards { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .contact-items { grid-template-columns: 1fr; } .nav .logo img { height: 46px; } }
   </style>
 </head>
 <body>
 
-  <!-- ========== HEADER ========== -->
-  <header>
-    <div class="container nav">
-      <a href="#top" class="logo"><img class="logo-img" src="assets/sthi-logo.png" alt="STHI Group"></a>
-      <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">
-        <span></span><span></span><span></span>
-      </button>
-      <ul onclick="if(event.target.tagName==='A')this.classList.remove('open')">
-        <li><a href="#about">About the Group</a></li>
+  <header id="hdr">
+    <div class="wrap nav">
+      <a href="#top" class="logo"><img src="assets/sthi-logo.png" alt="STHI Group"></a>
+      <ul>
+        <li><a href="#about">About</a></li>
         <li><a href="#companies">Our Companies</a></li>
-        <li><a href="#contact" class="btn btn-accent">Contact Us</a></li>
+        <li><a href="#contact" class="btn btn-primary">Contact Us</a></li>
       </ul>
     </div>
   </header>
 
-  <!-- ========== HERO ========== -->
+  <!-- Full-screen hero -->
   <div class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-      <span class="tag">Midrand, Gauteng &middot; South Africa</span>
-      <h1>One group. <em>Trusted companies</em> serving South Africa.</h1>
-      <p>STHI Group brings together Aitrop Projects and Ramitek Solutions. Choose a company below to learn more about what it offers.</p>
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-content">
+      <span class="kicker">STHI Group &middot; Midrand, South Africa</span>
+      <h1>Supply, delivery and IT <span>you can rely on.</span></h1>
+      <p>STHI Group brings together Aitrop Projects and Ramitek Solutions, serving government and business across South Africa.</p>
       <div class="actions">
-        <a href="#companies" class="btn btn-accent">Explore Our Companies</a>
-        <a href="#contact" class="btn btn-outline">Contact Us</a>
+        <a href="#companies" class="btn btn-primary">Explore our companies &rarr;</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
+    </div>
+    <div class="facts">
+      <div class="wrap">
+        <div class="fact"><b>Level 1</b><span>B-BBEE, both companies</span></div>
+        <div class="fact"><b>Since 2016</b><span>Serving clients</span></div>
+        <div class="fact"><b>CIDB 1 GB</b><span>General Building, Aitrop Projects</span></div>
+        <div class="fact"><b>SITA</b><span>RFB740-2026 contract, Aitrop Projects</span></div>
       </div>
-      <div class="hero-logo"><img src="assets/sthi-logo.png" alt="STHI Group logo"></div>
     </div>
   </div>
 
-  <!-- ========== ABOUT THE GROUP ========== -->
+  <!-- About -->
   <section id="about">
-    <div class="container story-grid">
-      <div>
-        <div class="eyebrow">About the Group</div>
-        <h2>Who we are</h2>
-        <p>STHI Group is a South African group of companies founded by Tshepo Mthombeni and based in Midrand, Gauteng. It brings together Aitrop Projects (Pty) Ltd and Ramitek Solutions (Pty) Ltd, each focused on its own field, from general supply and delivery to IT services.</p>
-        <p>Every company in the group shares the same commitment: integrity, reliability and putting clients first.</p>
-        <div class="founder">
-          <span class="avatar">TM</span>
-          <div><strong>Tshepo Mthombeni</strong><span>Founder</span></div>
-        </div>
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="kicker">About the group</span>
+        <h2>Two companies. One commitment.</h2>
+        <p>STHI Group is a South African group of companies founded by Tshepo Mthombeni and based in Midrand, Gauteng.</p>
+        <p>It brings together Aitrop Projects (Pty) Ltd and Ramitek Solutions (Pty) Ltd, each focused on its own field, from general supply and delivery to IT services.</p>
+        <div class="founder"><span class="avatar">TM</span><div><strong>Tshepo Mthombeni</strong><span>Founder</span></div></div>
       </div>
-      <div class="values">
-        <div class="mv-card"><h3>Integrity</h3><p>Honest, transparent dealings with every client and partner.</p></div>
-        <div class="mv-card"><h3>Reliability</h3><p>We deliver what we promise, on time and as agreed.</p></div>
-        <div class="mv-card"><h3>Client focus</h3><p>Personal, responsive service from people who care.</p></div>
+      <div class="values reveal">
+        <div class="value"><b>Integrity</b><span>Honest, transparent dealings with every client and partner.</span></div>
+        <div class="value"><b>Reliability</b><span>We deliver what we promise, on time and as agreed.</span></div>
+        <div class="value"><b>Client focus</b><span>Personal, responsive service from people who care.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ========== OUR COMPANIES ========== -->
-  <section id="companies" class="alt">
-    <div class="container">
-      <div class="eyebrow">Our Companies</div>
-      <h2>Choose a company</h2>
-      <p class="lead">Each company focuses on its own field, backed by the same commitment to quality and service.</p>
-
-      <div class="company-cards">
-        <!-- Aitrop Projects -->
-        <a class="company" href="aitrop/" style="--brand:#d7263d">
-          <div class="company-logo"><img src="aitrop/logo.png" alt="Aitrop Projects (Pty) Ltd logo"></div>
-          <div class="company-body">
+  <!-- Companies -->
+  <section id="companies" class="companies">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">Our companies</span>
+        <h2>Choose a company</h2>
+        <p class="lead">Each company focuses on its own field, backed by the same commitment to quality and service.</p>
+      </div>
+      <div class="co-grid">
+        <a class="co co-aitrop reveal" href="aitrop/">
+          <div class="co-photo"><img src="aitrop/images/hero-warehouse.jpg" alt="Warehouse shelves stocked with goods" loading="lazy"><span class="co-logo"><img src="aitrop/logo.png" alt="Aitrop Projects logo"></span></div>
+          <div class="co-body">
             <h3>Aitrop Projects (Pty) Ltd</h3>
             <p>Supply and delivery for government, healthcare, food &amp; beverage, retail, construction and education, plus IT, cleaning, security, logistics and electrical services.</p>
-            <div class="company-badges"><span>Established 2021</span><span>&#10003; SITA RFB740-2026 contract</span><span>&#10003; CIDB Grade 1 GB</span><span>&#10003; B-BBEE Level 1</span></div>
-            <span class="btn">Visit Aitrop Projects &rarr;</span>
+            <div class="creds"><span>SITA RFB740-2026</span><span>CIDB Grade 1 GB</span><span>B-BBEE Level 1</span></div>
+            <span class="more">Visit Aitrop Projects <b>&rarr;</b></span>
           </div>
         </a>
-
-        <!-- Ramitek Solutions -->
-        <a class="company" href="ramitek/" style="--brand:#0e4a4f">
-          <div class="company-logo"><span class="wordmark" style="--primary:#0e4a4f;--accent:#f28c28;font-size:2rem">RAMITEK<small>SOLUTIONS (PTY) LTD</small></span></div>
-          <div class="company-body">
+        <a class="co co-ramitek reveal" href="ramitek/">
+          <div class="co-photo"><img src="ramitek/images/hero-it.jpg" alt="Server room with rows of racks" loading="lazy"><span class="co-logo"><span class="wm">RAMITEK<small>SOLUTIONS (PTY) LTD</small></span></span></div>
+          <div class="co-body">
             <h3>Ramitek Solutions (Pty) Ltd</h3>
-            <p>IT services including software development, networking, IT consumables and support, plus general supply and delivery.</p>
-            <div class="company-badges"><span>Established 2016</span><span>&#10003; B-BBEE Level 1</span></div>
-            <span class="btn">Visit Ramitek Solutions &rarr;</span>
+            <p>Software development, networking and infrastructure, IT consumables and support, plus general supply and delivery.</p>
+            <div class="creds"><span>Established 2016</span><span>B-BBEE Level 1</span></div>
+            <span class="more">Visit Ramitek Solutions <b>&rarr;</b></span>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ========== CONTACT ========== -->
+  <!-- Contact -->
   <section id="contact">
-    <div class="container">
-      <div class="eyebrow">Contact Us</div>
-      <h2>Get in touch</h2>
-      <p class="lead">For general enquiries about the group. For quotes, please visit the relevant company's page.</p>
-      <div class="contact-cards">
-        <div class="contact-item">
-          <div class="icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></div>
-          <div><small>Phone</small><a href="tel:+27760218652">076 021 8652</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="icon wa"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.1 5.5.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4z"/></svg></div>
-          <div><small>WhatsApp</small><a href="https://wa.me/27760218652?text=Hello%20STHI%20Group%2C%20I%20would%20like%20to%20enquire%20about%20your%20companies." target="_blank" rel="noopener">Chat with us on WhatsApp</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div>
-          <div><small>Email</small><a href="mailto:sthigroup@gmail.com">sthigroup@gmail.com</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-          <div><small>Address</small><p>La Maison Royale Estate, 82 Tamboti Road,<br>Witpoort, Midrand, 1685</p></div>
-        </div>
+    <div class="wrap contact-band">
+      <div class="reveal">
+        <span class="kicker">Contact</span>
+        <h2>Let's talk.</h2>
+        <p class="lead">For general enquiries about the group. For quotes, visit the relevant company's page.</p>
+      </div>
+      <div class="contact-items reveal">
+        <div><small>Phone</small><a href="tel:+27760218652">076 021 8652</a></div>
+        <div><small>WhatsApp</small><a href="https://wa.me/27760218652?text=Hello%20STHI%20Group%2C%20I%20would%20like%20to%20enquire%20about%20your%20companies." target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+        <div><small>Email</small><a href="mailto:sthigroup@gmail.com">sthigroup@gmail.com</a></div>
+        <div><small>Address</small>82 Tamboti Road, Witpoort, Midrand, 1685</div>
       </div>
     </div>
   </section>
 
-  <!-- ========== FOOTER ========== -->
   <footer>
-    <div class="container foot">
-      <a href="#top" class="logo"><span class="foot-logo"><img src="assets/sthi-logo.png" alt="STHI Group"></span></a>
+    <div class="wrap foot">
+      <span>&copy; <span id="year"></span> STHI Group. All rights reserved.</span>
       <nav><a href="aitrop/">Aitrop Projects</a><a href="ramitek/">Ramitek Solutions</a><a href="#contact">Contact</a></nav>
-      <span>© <span id="year"></span> STHI Group. All rights reserved.<br><small>Aitrop Projects (Pty) Ltd &middot; Ramitek Solutions (Pty) Ltd</small></span>
     </div>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const hdr = document.getElementById('hdr');
+    const onScroll = () => hdr.classList.toggle('solid', window.scrollY > 40);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
 </body>
 </html>
