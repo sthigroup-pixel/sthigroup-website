@@ -16,13 +16,13 @@
       --tint: #e8f4f3; --accent: #f28c28; --accent-dark: #d4741a; --accent-light: #ffb36b;
       --tag-bg: rgba(242,140,40,.16); --tag-border: rgba(242,140,40,.5); --tag-text: #ffe0c2;
     }
-    .hero { background-image: radial-gradient(circle at 85% 20%, rgba(242,140,40,.22), transparent 45%), linear-gradient(120deg, #08292c 0%, #0e4a4f 100%); }
+    .hero { background-image: linear-gradient(110deg, rgba(5,22,24,.96) 0%, rgba(8,41,44,.88) 50%, rgba(14,74,79,.5) 100%), url("images/hero-it.jpg"); }
     .hero .tag-sita { color: var(--primary); }
     .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
-    .svc { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 28px; }
+    .svc { background: var(--d-card); border: 1px solid var(--d-line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 28px; }
     .svc h3 { font-size: 1.2rem; margin-bottom: 8px; }
-    .svc p { color: var(--muted); }
-    .svc-heading { font-size: 1.15rem; margin: 40px 0 -18px; color: var(--accent-dark); text-transform: uppercase; letter-spacing: .08em; }
+    .svc p { color: var(--d-muted); }
+    .svc-heading { font-size: 1.15rem; margin: 40px 0 -18px; color: var(--accent-light); text-transform: uppercase; letter-spacing: .14em; }
     .svc-wide { grid-column: 1 / -1; }
     @media (max-width: 800px) { .svc-grid { grid-template-columns: 1fr; } }
   </style>
@@ -245,6 +245,11 @@
       location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Ramitek website enquiry: ' + f.interest.value)}&body=${encodeURIComponent(body)}`;
       return false;
     }
+  </script>
+  <script>
+    document.querySelectorAll("section .container > *").forEach(el => el.classList.add("reveal"));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
   </script>
 </body>
 </html>

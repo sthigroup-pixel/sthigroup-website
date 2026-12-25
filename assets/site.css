@@ -211,3 +211,70 @@ footer { background: var(--primary-dark); color: #aab4c8; padding: 36px 0; font-
 /* Placeholder text still to be confirmed (remove the class once real content is in) */
 .todo { outline: 2px dashed #e0a800; outline-offset: 3px; background: #fff8db; color: #6b5300 !important; border-radius: 4px; }
 .todo::before { content: "TO CONFIRM: "; font-weight: 800; font-size: .75em; letter-spacing: .05em; }
+
+/* ===== Layout C: premium dark corporate (company pages) ===== */
+:root { --d-bg: #070d18; --d-bg2: #0d1626; --d-card: #111c30; --d-line: rgba(255,255,255,.10); --d-text: #e8edf5; --d-muted: #95a1b5; }
+body { background: var(--d-bg); color: var(--d-text); }
+h1, h2, h3 { color: var(--d-text); }
+h2 { font-size: clamp(2rem, 4vw, 2.9rem); letter-spacing: -.025em; }
+.lead, .about-grid p, .story-grid > div > p, .card p, .mv-card p, .stat span, .accred span, .founder span, .contact-item small { color: var(--d-muted); }
+section { padding: 96px 0; }
+.alt, .story { background: var(--d-bg2); border-top: 1px solid var(--d-line); border-bottom: 1px solid var(--d-line); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; letter-spacing: .22em; font-size: .75rem; font-weight: 600; color: var(--accent-light); }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
+.btn { border-radius: 4px; }
+
+/* Group bar and header */
+.groupbar { background: #03070e; border-bottom: 1px solid var(--d-line); }
+header { background: rgba(7,13,24,.92); border-bottom: 1px solid var(--d-line); }
+.nav .logo { background: #fff; border-radius: 8px; padding: 4px 10px; }
+.logo-img { height: 58px; }
+.nav ul a { color: rgba(255,255,255,.78); }
+.nav ul a:hover { color: #fff; }
+.menu-toggle span { background: #fff; }
+
+/* Hero: taller, darker, bolder */
+.hero { min-height: calc(100vh - 120px); display: flex; align-items: center; padding: 80px 0; }
+.hero::before { display: none; }
+.hero::after { height: 3px; }
+.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; }
+.hero p { color: #c3ccda; opacity: 1; }
+.hero .tag { border-radius: 3px; }
+
+/* Panels and cards */
+.stat, .accred, .mv-card, .founder, .card, .service, .contact-item, form, .svc { background: var(--d-card); border: 1px solid var(--d-line); border-radius: 6px; box-shadow: none; }
+.stat, .accred { border-left: 3px solid var(--accent); }
+.mv-card, .svc, form { border-top: 3px solid var(--accent); }
+.stat strong, .accred strong, .founder strong, .timeline b, .service, .contact-item a, .contact-item p { color: var(--d-text); }
+.card { padding-bottom: 26px; }
+.card:hover { border-color: rgba(255,255,255,.28); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.card-img { filter: saturate(.85); }
+.card .icon { border-color: var(--d-card); }
+.icon { background: rgba(255,255,255,.07); color: var(--accent-light); }
+.service .dot { background: var(--accent); }
+.avatar { background: var(--accent); border-color: rgba(255,255,255,.2); }
+.about-img { border-radius: 6px; }
+.why-band { background: linear-gradient(135deg, var(--primary-dark), #050a14); border-top: 1px solid var(--d-line); border-bottom: 1px solid var(--d-line); }
+
+/* Contact and form */
+.contact-item a:hover { color: var(--accent-light); }
+.icon.wa { background: rgba(37,211,102,.14); color: #25d366; }
+label { color: var(--d-text); }
+input, textarea, select { background: #0a1322; border-color: var(--d-line); color: var(--d-text); border-radius: 4px; }
+input:focus, textarea:focus, select:focus { background: #0a1322; outline-color: var(--accent); }
+.map { border-color: var(--d-line); border-radius: 6px; }
+
+/* Footer */
+footer { background: #03070e; border-top: 1px solid var(--d-line); }
+
+/* Gentle fade-in on scroll (added by script; still for reduced motion) */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 900px) {
+  .nav ul { background: var(--d-bg); border-color: var(--d-line); }
+  section { padding: 64px 0; }
+  .hero { min-height: 0; padding: 64px 0; }
+}
+@media (max-width: 600px) { .logo-img { height: 48px; } }
