@@ -278,3 +278,6 @@ footer { background: #03070e; border-top: 1px solid var(--d-line); }
   .hero { min-height: 0; padding: 64px 0; }
 }
 @media (max-width: 600px) { .logo-img { height: 48px; } }
+
+/* Founder photo */
+.avatar-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); flex: none; }
