@@ -34,6 +34,12 @@
     .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
     .nav .logo { background: #fff; border-radius: 8px; padding: 4px 10px; }
     .nav .logo img { height: 56px; }
+    .brand { display: flex; align-items: center; gap: 18px; }
+    .slogan { padding-left: 18px; border-left: 2px solid var(--accent); font-size: .8rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+    .nav ul a.btn { white-space: nowrap; }
+    .nav .logo { flex-shrink: 0; }
+    @media (max-width: 359px) { .slogan { display: none; } }
+    @media (max-width: 560px) { .brand { gap: 10px; } .slogan { padding-left: 10px; font-size: .64rem; letter-spacing: .12em; } .nav ul a.btn { padding: 9px 14px; font-size: .85rem; } }
     .nav ul { display: flex; gap: 34px; list-style: none; align-items: center; }
     .nav ul a { font-size: .92rem; font-weight: 500; color: rgba(255,255,255,.8); }
     .nav ul a:hover { color: #fff; }
@@ -126,7 +132,10 @@
 
   <header id="hdr">
     <div class="wrap nav">
-      <a href="#top" class="logo"><img src="assets/sthi-logo.png" alt="STHI Group"></a>
+      <div class="brand">
+        <a href="#top" class="logo"><img src="assets/sthi-logo.png" alt="STHI Group"></a>
+        <span class="slogan">Built on trust</span>
+      </div>
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#companies">Our Companies</a></li>
