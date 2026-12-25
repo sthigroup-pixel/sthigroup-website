@@ -281,3 +281,7 @@ footer { background: #03070e; border-top: 1px solid var(--d-line); }
 
 /* Founder photo */
 .avatar-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); flex: none; }
+
+/* Home link back to the STHI Group page */
+.nav-home { display: inline-flex; align-items: center; gap: 7px; }
+.nav-home svg { flex: none; }
