@@ -1,26 +1,27 @@
-# Aitrop Projects (Pty) Ltd — Company Website
+# STHI Group website
 
-Marketing website for Aitrop Projects (Pty) Ltd, a supply, delivery and business services company based in Midrand, Gauteng.
+Website for STHI Group and its companies, published at https://sthigroup.co.za.
 
-## Contents
+| Address | Page |
+|---|---|
+| `/` | STHI Group home page |
+| `/aitrop/` | Aitrop Projects (Pty) Ltd |
+| `/ramitek/` | Ramitek Solutions (Pty) Ltd |
+
+## Files
 
 ```
-index.html   The whole site (HTML, CSS and a little JavaScript in one file)
-logo.png     Company logo
-images/      Photos used on the page (from Pexels, free for commercial use)
+index.html          STHI Group home page (styles included in the page)
+aitrop/, ramitek/   Company pages, each with its logo, icon, share image and photos
+assets/site.css     Shared styles for the company pages
+assets/enquiry.js   Enquiry form handler (Web3Forms)
+404.html            Page shown for addresses that don't exist
+sitemap.xml, robots.txt   For search engines
+CNAME               Custom domain for GitHub Pages
 ```
-
-## Viewing locally
-
-Double-click `index.html` to open it in a web browser. No build step or server is needed.
 
 ## Publishing
 
-The site is static, so any static host works:
-
-- **Netlify:** drag this folder onto https://app.netlify.com/drop
-- **GitHub Pages:** in this repository go to **Settings → Pages**, set the source to the `main` branch and the root folder, then save.
-
-## Editing
-
-All text, contact details and colours are in `index.html`. Brand colours are defined as CSS variables at the top of the `<style>` block (`--navy`, `--red`).
+The site is static HTML and CSS, hosted on GitHub Pages from the `main` branch.
+Pushing to `main` publishes the change within about a minute.
+The domain sthigroup.co.za is registered at Afrihost, which also hosts the email.

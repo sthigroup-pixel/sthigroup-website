@@ -308,3 +308,17 @@ footer { background: #03070e; border-top: 1px solid var(--d-line); }
 }
 form .row > *, form label { min-width: 0; }
 form input, form select, form textarea { width: 100%; min-width: 0; max-width: 100%; }
+
+/* Enquiry form: spam trap, send status and privacy note */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status:empty { display: none; }
+.form-status { margin-top: 14px; padding: 12px 14px; border-radius: 4px; font-size: .92rem; font-weight: 500; }
+.form-status.ok { background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.35); color: #bbf7d0; }
+.form-status.err { background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.4); color: #fecaca; }
+.form-privacy { margin-top: 14px; font-size: .78rem; line-height: 1.5; color: var(--d-muted); }
+.form-privacy a { color: inherit; text-decoration: underline; }
+button[disabled] { opacity: .6; cursor: wait; }
+
+/* Bigger tap areas for phone, WhatsApp and email links */
+.contact-item a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+footer nav a { display: inline-block; padding: 10px 0; }
