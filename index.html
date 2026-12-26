@@ -94,14 +94,14 @@
     .value span { color: var(--muted); font-size: .95rem; }
 
     /* Founder profile */
-    .profile { background: var(--bg-2); border-top: 1px solid var(--line); }
+    .profile { background: var(--bg); border-bottom: 1px solid var(--line); }
     .profile-grid { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: start; margin-top: 44px; }
     .profile-card { background: var(--card); border: 1px solid var(--line); padding: 32px 28px; text-align: center; }
     .profile-card img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); margin: 0 auto 18px; }
     .profile-card h3 { font-size: 1.35rem; letter-spacing: -.01em; }
     .profile-card .role { color: var(--accent-2); font-size: .9rem; font-weight: 600; margin-top: 4px; }
     .pstats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 24px; text-align: left; }
-    .pstats div { background: var(--bg-2); padding: 14px 16px; }
+    .pstats div { background: var(--bg); padding: 14px 16px; }
     .pstats b { display: block; font-size: 1.4rem; font-weight: 800; }
     .pstats span { font-size: .78rem; color: var(--muted); }
     .profile-card .langs { margin-top: 18px; font-size: .85rem; color: var(--muted); }
@@ -228,6 +228,37 @@
     </div>
   </section>
 
+  <!-- Companies -->
+  <section id="companies" class="companies">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">Our companies</span>
+        <h2>Choose a company</h2>
+        <p class="lead">Each company focuses on its own field, backed by the same commitment to quality and service.</p>
+      </div>
+      <div class="co-grid">
+        <a class="co co-aitrop reveal" href="aitrop/">
+          <div class="co-photo"><img src="aitrop/images/hero-warehouse.jpg" alt="Warehouse shelves stocked with goods" loading="lazy"><span class="co-logo"><img src="aitrop/logo.png" alt="Aitrop Projects logo"></span></div>
+          <div class="co-body">
+            <h3>Aitrop Projects (Pty) Ltd</h3>
+            <p>Supply and delivery for government, healthcare, food &amp; beverage, retail, construction and education, plus building construction and maintenance, IT, cleaning, security, logistics and electrical services.</p>
+            <div class="creds"><span>SITA RFB740-2026</span><span>CIDB Grade 1 GB</span><span>B-BBEE Level 1</span></div>
+            <span class="more">Visit Aitrop Projects <b>&rarr;</b></span>
+          </div>
+        </a>
+        <a class="co co-ramitek reveal" href="ramitek/">
+          <div class="co-photo"><img src="ramitek/images/hero-it.jpg" alt="Server room with rows of racks" loading="lazy"><span class="co-logo"><img class="co-logo-tall" src="ramitek/logo.png" alt="Ramitek Solutions logo"></span></div>
+          <div class="co-body">
+            <h3>Ramitek Solutions (Pty) Ltd</h3>
+            <p>Software development, networking and infrastructure, IT consumables and support, plus general supply and delivery.</p>
+            <div class="creds"><span>Established 2016</span><span>B-BBEE Level 1</span></div>
+            <span class="more">Visit Ramitek Solutions <b>&rarr;</b></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Founder profile -->
   <section id="founder" class="profile">
     <div class="wrap">
@@ -268,37 +299,6 @@
           </div>
 
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Companies -->
-  <section id="companies" class="companies">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="kicker">Our companies</span>
-        <h2>Choose a company</h2>
-        <p class="lead">Each company focuses on its own field, backed by the same commitment to quality and service.</p>
-      </div>
-      <div class="co-grid">
-        <a class="co co-aitrop reveal" href="aitrop/">
-          <div class="co-photo"><img src="aitrop/images/hero-warehouse.jpg" alt="Warehouse shelves stocked with goods" loading="lazy"><span class="co-logo"><img src="aitrop/logo.png" alt="Aitrop Projects logo"></span></div>
-          <div class="co-body">
-            <h3>Aitrop Projects (Pty) Ltd</h3>
-            <p>Supply and delivery for government, healthcare, food &amp; beverage, retail, construction and education, plus building construction and maintenance, IT, cleaning, security, logistics and electrical services.</p>
-            <div class="creds"><span>SITA RFB740-2026</span><span>CIDB Grade 1 GB</span><span>B-BBEE Level 1</span></div>
-            <span class="more">Visit Aitrop Projects <b>&rarr;</b></span>
-          </div>
-        </a>
-        <a class="co co-ramitek reveal" href="ramitek/">
-          <div class="co-photo"><img src="ramitek/images/hero-it.jpg" alt="Server room with rows of racks" loading="lazy"><span class="co-logo"><img class="co-logo-tall" src="ramitek/logo.png" alt="Ramitek Solutions logo"></span></div>
-          <div class="co-body">
-            <h3>Ramitek Solutions (Pty) Ltd</h3>
-            <p>Software development, networking and infrastructure, IT consumables and support, plus general supply and delivery.</p>
-            <div class="creds"><span>Established 2016</span><span>B-BBEE Level 1</span></div>
-            <span class="more">Visit Ramitek Solutions <b>&rarr;</b></span>
-          </div>
-        </a>
       </div>
     </div>
   </section>
