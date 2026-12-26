@@ -84,10 +84,12 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95
 .story { background: var(--tint); }
 .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 .story-grid > div > p { color: var(--muted); margin-bottom: 14px; }
-.founder { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: var(--radius); padding: 18px 20px; margin-top: 22px; max-width: 420px; }
+.founder { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: var(--radius); padding: 18px 20px; margin-top: 22px; max-width: 520px; }
 .avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 700; border: 3px solid var(--accent); }
 .founder strong { display: block; color: var(--primary); }
 .founder span { color: var(--muted); font-size: .9rem; }
+.founder-link { display: block; margin-top: 6px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+.founder-link:hover { text-decoration: underline; }
 .timeline { border-left: 3px solid var(--accent); padding-left: 20px; margin-top: 8px; }
 .timeline b { color: var(--primary); font-size: 1.6rem; display: block; line-height: 1.1; }
 .mv { display: grid; gap: 20px; }

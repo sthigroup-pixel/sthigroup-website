@@ -93,6 +93,35 @@
     .value b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
     .value span { color: var(--muted); font-size: .95rem; }
 
+    /* Founder profile */
+    .profile { background: var(--bg-2); border-top: 1px solid var(--line); }
+    .profile-grid { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: start; margin-top: 44px; }
+    .profile-card { background: var(--card); border: 1px solid var(--line); padding: 32px 28px; text-align: center; }
+    .profile-card img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); margin: 0 auto 18px; }
+    .profile-card h3 { font-size: 1.35rem; letter-spacing: -.01em; }
+    .profile-card .role { color: var(--accent-2); font-size: .9rem; font-weight: 600; margin-top: 4px; }
+    .pstats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 24px; text-align: left; }
+    .pstats div { background: var(--bg-2); padding: 14px 16px; }
+    .pstats b { display: block; font-size: 1.4rem; font-weight: 800; }
+    .pstats span { font-size: .78rem; color: var(--muted); }
+    .profile-card .langs { margin-top: 18px; font-size: .85rem; color: var(--muted); }
+    .profile-body > p { color: var(--muted); font-size: 1.05rem; margin-bottom: 16px; }
+    .profile-body h3 { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; margin: 30px 0 14px; }
+    .quals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .qual { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 14px 16px; }
+    .qual b { display: block; font-size: .98rem; }
+    .qual span { color: var(--muted); font-size: .85rem; }
+    .career { list-style: none; border-left: 2px solid var(--line); margin-left: 6px; }
+    .career li { position: relative; padding: 0 0 18px 24px; }
+    .career li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-2); border: 2px solid var(--accent); }
+    .career li.now::before { background: var(--accent); }
+    .career small { display: block; font-size: .78rem; color: var(--accent-2); font-weight: 600; letter-spacing: .04em; }
+    .career b { font-size: 1rem; }
+    .career span { display: block; color: var(--muted); font-size: .9rem; }
+    .founder a.more-link { display: block; margin-top: 4px; font-size: .88rem; color: var(--accent-2); font-weight: 600; }
+    @media (max-width: 900px) { .profile-grid { grid-template-columns: minmax(0,1fr); gap: 36px; } .profile-card { max-width: 420px; } }
+    @media (max-width: 560px) { .quals { grid-template-columns: minmax(0,1fr); } }
+
     /* Companies */
     .companies { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .co-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 52px; }
@@ -153,6 +182,7 @@
       </div>
       <ul>
         <li><a href="#about">About</a></li>
+        <li><a href="#founder">Founder</a></li>
         <li><a href="#companies">Our Companies</a></li>
         <li><a href="#contact" class="btn btn-primary">Contact Us</a></li>
       </ul>
@@ -189,12 +219,65 @@
         <h2>Two companies. One commitment.</h2>
         <p>STHI Group is a South African group of companies founded by Tshepo Mthombeni and based in Midrand, Gauteng.</p>
         <p>It brings together Aitrop Projects (Pty) Ltd and Ramitek Solutions (Pty) Ltd, each focused on its own field, from general supply and delivery to IT services.</p>
-        <div class="founder"><img class="avatar-photo" src="assets/founder.jpg" alt="Tshepo Mthombeni, founder of STHI Group" width="88" height="88"><div><strong>Tshepo Mthombeni</strong><span>Founder</span></div></div>
+        <div class="founder"><img class="avatar-photo" src="assets/founder.jpg" alt="Tshepo Mthombeni, founder of STHI Group" width="88" height="88"><div><strong>Tshepo Mthombeni</strong><span>Founder</span><a class="more-link" href="#founder">Meet the founder &rarr;</a></div></div>
       </div>
       <div class="values reveal">
         <div class="value"><b>Integrity</b><span>Honest, transparent dealings with every client and partner.</span></div>
         <div class="value"><b>Reliability</b><span>We deliver what we promise, on time and as agreed.</span></div>
         <div class="value"><b>Client focus</b><span>Personal, responsive service from people who care.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder profile -->
+  <section id="founder" class="profile">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">Meet the founder</span>
+        <h2>Tshepo Mthombeni</h2>
+        <p class="lead">Software engineer and entrepreneur with 20 years of experience delivering business systems for leading South African organisations.</p>
+      </div>
+      <div class="profile-grid">
+        <aside class="profile-card reveal">
+          <img src="assets/founder.jpg" alt="Tshepo Mthombeni" width="160" height="160" loading="lazy">
+          <h3>Tshepo Mthombeni</h3>
+          <div class="role">Founder, STHI Group</div>
+          <div class="pstats">
+            <div><b>20</b><span>Years' experience</span></div>
+            <div><b>BSc</b><span>Software Engineering</span></div>
+            <div><b>2</b><span>Companies founded</span></div>
+            <div><b>5</b><span>Languages spoken</span></div>
+          </div>
+          <p class="langs">English, Sepedi, Xitsonga, isiZulu and Afrikaans</p>
+        </aside>
+        <div class="profile-body reveal">
+          <p>Tshepo Mthombeni is the founder of STHI Group, Ramitek Solutions (2016) and Aitrop Projects (2021). He holds a BSc in Computer Science and Information Systems, specialising in Software Engineering, from the University of South Africa (UNISA), which he completed at the age of 20.</p>
+          <p>Since 2006 he has designed, developed and supported business-critical systems in healthcare, insurance, banking, retail and the public sector, at organisations including Discovery, TEBA, DirectTransact and Smollan. His work has supported systems used by banks such as Bidvest Bank, Grindrod Bank, Albaraka Bank and TymeBank, and by consumer brands such as Unilever, Nestl&eacute;, Parmalat and Pioneer Foods.</p>
+          <p>That background in requirements analysis, careful planning, quality control and dependable after-care is the foundation of how both companies operate: clear communication, honest advice and delivering what was promised.</p>
+
+          <h3>Qualifications</h3>
+          <div class="quals">
+            <div class="qual"><b>BSc, Software Engineering</b><span>UNISA &middot; Computer Science &amp; Information Systems &middot; 2005</span></div>
+            <div class="qual"><b>National Certificate in Datametrics</b><span>UNISA &middot; 2003</span></div>
+            <div class="qual"><b>International Computer Driving Licence (ICDL)</b><span>UNISA &middot; 2003</span></div>
+            <div class="qual"><b>DB2 SQL Workshop for Experienced Users</b><span>IBM Training &middot; 2010</span></div>
+          </div>
+
+          <h3>Areas of expertise</h3>
+          <div class="creds">
+            <span>Software development</span><span>Systems analysis &amp; design</span><span>Database design &amp; management</span><span>Project &amp; requirements management</span><span>Quality assurance &amp; testing</span><span>Production support</span><span>Delphi, C#, Java &amp; SQL</span><span>SQL Server, IBM DB2 &amp; Firebird</span>
+          </div>
+
+          <h3>Career</h3>
+          <ul class="career">
+            <li class="now"><small>2018 &ndash; present</small><b>Senior Developer, Healthcare technology</b><span>Healthcare claims and network systems; impact analysis, technical design and delivery.</span></li>
+            <li><small>2015 &ndash; 2018</small><b>Developer, Discovery Group (Life Systems)</b><span>SmartAdvice financial-advice platform, including Financial Needs Analysis.</span></li>
+            <li><small>2013 &ndash; 2014</small><b>Software Developer, Smollan Group</b><span>FieldComms retail systems for Unilever, Nestl&eacute;, Parmalat and Pioneer Foods.</span></li>
+            <li><small>2011 &ndash; 2013</small><b>Software Developer, DirectTransact</b><span>Branch and internet-banking platform for several South African banks.</span></li>
+            <li><small>2007 &ndash; 2011, 2014</small><b>Analyst Programmer, TEBA Limited</b><span>Developed the TEBA Loan System and IGF system; maintained intranet, payment-tracking and fingerprint systems.</span></li>
+            <li><small>2006</small><b>Junior Software Developer, Motswedi IFS</b><span>Java and SQL development and maintenance.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
