@@ -2,7 +2,7 @@
    Sends enquiries straight to the STHI Group inbox through Web3Forms (web3forms.com).
    Until an access key is filled in below, it falls back to opening the visitor's email app. */
 (function () {
-  var WEB3FORMS_KEY = '';               // paste the Web3Forms access key here
+  var WEB3FORMS_KEY = '29ecf255-ec78-4b0f-9761-d8d1a180d43f';               // paste the Web3Forms access key here
   var CONTACT_EMAIL = 'info@sthigroup.co.za';
 
   document.querySelectorAll('form[data-enquiry]').forEach(function (form) {
