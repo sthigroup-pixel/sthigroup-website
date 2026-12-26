@@ -44,7 +44,7 @@
     header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
     header.solid { background: rgba(7,13,24,.92); backdrop-filter: blur(10px); border-color: var(--line); }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
-    .nav .logo { background: #fff; border-radius: 8px; padding: 4px 10px; }
+    .nav .logo { background: transparent; padding: 0; }
     .nav .logo img { height: 56px; }
     .brand { display: flex; align-items: center; gap: 18px; }
     .slogan { padding-left: 18px; border-left: 2px solid var(--accent); font-size: .8rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #fff; white-space: nowrap; }
@@ -138,6 +138,7 @@
     .co-logo img.co-logo-tall { height: 60px; }
     .co-logo-clear { background: transparent; padding: 0 0 8px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
     .co-logo-clear img.co-logo-tall { height: 72px; }
+    .co-logo-clear img.co-logo-wide { height: 50px; }
     .co-body { padding: 30px 28px 32px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
     .co-body h3 { font-size: 1.6rem; letter-spacing: -.02em; }
     .co-body p { color: var(--muted); }
@@ -181,7 +182,7 @@
   <header id="hdr">
     <div class="wrap nav">
       <div class="brand">
-        <a href="#top" class="logo"><img src="assets/sthi-logo.png" alt="STHI Group"></a>
+        <a href="#top" class="logo"><img src="assets/sthi-logo-dark.png" alt="STHI Group"></a>
         <span class="slogan">Built on trust</span>
       </div>
       <ul>
@@ -242,7 +243,7 @@
       </div>
       <div class="co-grid">
         <a class="co co-aitrop reveal" href="aitrop/">
-          <div class="co-photo"><img src="aitrop/images/hero-warehouse.jpg" alt="Warehouse shelves stocked with goods" loading="lazy"><span class="co-logo"><img src="aitrop/logo.png" alt="Aitrop Projects logo"></span></div>
+          <div class="co-photo"><img src="aitrop/images/hero-warehouse.jpg" alt="Warehouse shelves stocked with goods" loading="lazy"><span class="co-logo co-logo-clear"><img class="co-logo-wide" src="aitrop/logo-dark.png" alt="Aitrop Projects logo"></span></div>
           <div class="co-body">
             <h3>Aitrop Projects (Pty) Ltd</h3>
             <p>Supply and delivery for government, healthcare, food &amp; beverage, retail, construction and education, plus building construction and maintenance, IT, cleaning, security, logistics and electrical services.</p>
