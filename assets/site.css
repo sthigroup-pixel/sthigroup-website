@@ -297,3 +297,14 @@ footer { background: #03070e; border-top: 1px solid var(--d-line); }
 .project dt { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--d-muted); font-weight: 600; }
 .project dd { font-weight: 600; }
 @media (max-width: 600px) { .projects { grid-template-columns: 1fr; } }
+
+/* Small phones: let grid columns shrink so nothing runs off the screen */
+.contact-list { grid-template-columns: minmax(0, 1fr); }
+.contact-grid > *, .about-grid > *, .story-grid > *, .stats > * { min-width: 0; }
+.contact-item > div { min-width: 0; }
+@media (max-width: 380px) {
+  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { padding: 16px 14px; }
+}
+form .row > *, form label { min-width: 0; }
+form input, form select, form textarea { width: 100%; min-width: 0; max-width: 100%; }
