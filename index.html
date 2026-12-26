@@ -45,12 +45,13 @@
     .nav ul a:hover { color: #fff; }
     .nav ul a.btn { padding: 10px 20px; color: #fff; }
 
-    /* Full-screen hero with slow zoom */
-    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+    /* Hero with slow zoom */
+    .hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
     .hero-bg { position: absolute; inset: 0; background: url("assets/group-building.jpg") center/cover; animation: slowzoom 24s ease-in-out infinite alternate; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(7,13,24,.97) 0%, rgba(7,13,24,.85) 45%, rgba(7,13,24,.45) 100%), linear-gradient(0deg, rgba(7,13,24,1) 0%, rgba(7,13,24,0) 40%); }
     @keyframes slowzoom { from { transform: scale(1); } to { transform: scale(1.12); } }
-    .hero-content { position: relative; z-index: 2; padding: 116px 0 40px; }
+    .hero-content { position: relative; z-index: 2; padding: 170px 0 64px; }
+    @media (max-width: 560px) { .hero-content { padding: 130px 0 48px; } }
     .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; max-width: 900px; margin: 20px 0 24px; }
     .hero h1 span { color: var(--accent-2); }
     .hero p { color: #e8edf5; font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.45; font-weight: 500; max-width: 760px; margin: 22px 0 36px; }
